@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Fast API CRUD Example{% endblock %}</title>
+
+  <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='bootstrap/css/bootstrap.min.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', path='sweetalert2/sweetalert2.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', path='sweetalert2/bootstrap-5.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}" />
+</head>
+
+<body>
+  <!--Header-->
+  <header class="container blog-header py-3">
+    <div class="col-12 blog-header-logo text-center">
+      Fast API CRUD Example
+    </div>
+  </header>
+  <!--Header-->
+  <!-- Main Content -->
+  <main class="container">
+    {% block content %}
+    <!-- Child templates will override this block -->
+    {% endblock %}
+  </main>
+  <!--Footer-->
+  <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+    <p>
+      <a href="#">Back to top</a>
+    </p>
+  </footer>
+  <!--Footer-->
+  <!--scripts-->
+  <script src="{{ url_for('static', path='jquery/jquery-3.7.1.min.js') }}"></script>
+  <script src="{{ url_for('static', path='just-validate/just-validate.production.min.js') }}"></script>
+  <script src="{{ url_for('static', path='bootstrap/js/bootstrap.min.js') }}"></script>
+  <script src="{{ url_for('static', path='sweetalert2/sweetalert2.all.min.js') }}"></script>
+  <script src="{{ url_for('static', path='js/grid.js') }}"></script>
+  <!--scripts-->
+  <!-- Steal Example from here: https://getbootstrap.com/docs/5.3/examples/blog/ -->
+</body>
+
+</html>
