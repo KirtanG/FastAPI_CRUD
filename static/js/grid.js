@@ -257,16 +257,15 @@ function load_book_data() {
     <td>${item.rating || ""}</td>
     <td>
       ${item.in_stock
-        ? '<span class="badge bg-success">In Stock</span>'
-        : '<span class="badge bg-danger">Out of Stock</span>'
-      }
+                            ? '<span class="badge bg-success">In Stock</span>'
+                            : '<span class="badge bg-danger">Out of Stock</span>'
+                        }
     </td>
     <td>${item.published_date || ""}</td>
-    <td>${
-      item.last_updated
-        ? new Date(item.last_updated).toISOString().split("T")[0]
-        : "N/A"
-    }</td>
+    <td>${item.last_updated
+                            ? new Date(item.last_updated).toISOString().split("T")[0]
+                            : "N/A"
+                        }</td>
     <td>${edit_button_html + delete_button_html}</td>
   </tr>
 `);
