@@ -306,7 +306,7 @@ function load_book_data() {
 // Submit the new book to the create api 
 function submit_form(form_data) {
     $.ajax({
-        url: '/apps/create/',
+        url: '/apps/books/',
         method: 'POST',
         contentType: 'application/json',
         data: JSON.stringify(form_data),
@@ -328,7 +328,7 @@ function submit_form(form_data) {
 // function to delete the book
 function delete_book(id) {
     $.ajax({
-        url: `/apps/delete/${id}`,
+        url: `/apps/books/${id}`,
         method: 'DELETE',
         contentType: "application/json",
         success: function (response) {
@@ -347,7 +347,7 @@ function delete_book(id) {
 // function to edit the data
 function edit_data(id, form_data) {
     $.ajax({
-        url: `/apps/update/${id}`,
+        url: `/apps/books/${id}`,
         method: 'PATCH',
         contentType: "application/json",
         data: JSON.stringify(form_data),

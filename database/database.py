@@ -1,8 +1,7 @@
 import os
-from typing import Generator
+from typing import AsyncGenerator
 
-from sqlalchemy.ext.asyncio import create_async_engine,AsyncSession
-from sqlalchemy.orm import sessionmaker,Session
+from sqlalchemy.ext.asyncio import create_async_engine,AsyncSession,async_sessionmaker
 
 DATABASE_URI = os.getenv("POSTGRES_URI")
 
@@ -14,12 +13,12 @@ engine = create_async_engine(
     pool_pre_ping=True
 )
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, class = AsyncSession)
+AsyncSessionLocal = async_sessionmaker(autocommit=False, autoflush=False, bind=engine, expire_on_commit=False)
 
-def get_db() -> Generator[Session,None,None]:
-    db = SessionLocal()
+async def get_db() -> AsyncGenerator[AsyncSession,None]:
+    db = AsyncSessionLocal()
     try:
         yield db
     finally:
-        db.close()
+        await db.close()
         
