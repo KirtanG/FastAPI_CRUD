@@ -18,7 +18,7 @@ The primary goal is to provide a user-friendly interface for:
 - **Pydantic**: Data validation and settings management using Python type hints.
 - **Jinja2**: A modern and designer-friendly templating language for Python.
 - **python-dotenv**: Reads key-value pairs from a `.env` file and adds them to environment variables.
-- **psycopg2-binary**: PostgreSQL database adapter for Python.
+- **asyncpg**: Async PostgreSQL database adapter for Python.
 
 ### JavaScript (Frontend)
 - **jQuery**: A fast, small, and feature-rich JavaScript library.

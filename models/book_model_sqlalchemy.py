@@ -23,7 +23,7 @@ class Book(Base):
     author = Column(Text, nullable=False)
     price = Column(Numeric(10, 2), nullable=False)
     in_stock = Column(Boolean, default=True)
-    rating = Column(Float)
+    rating = Column(Numeric(2,1))
     published_date = Column(Date)
     last_updated = Column(
         DateTime(timezone=False),

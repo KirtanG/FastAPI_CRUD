@@ -43,7 +43,7 @@ async def get_books(book_id:int,db:AsyncSession = Depends(get_db)):
 async def create_book(book:BookCreate,db:AsyncSession = Depends(get_db)):
     try:
         db_book = Book(**book.model_dump())
-        await db.add(db_book)
+        db.add(db_book)
         await db.commit()
         return JSONResponse(status_code=201,content={"success":True , "message":"Book added successfully!" })
     except Exception as e:
@@ -61,7 +61,7 @@ async def delete_book(book_id:int,db:AsyncSession = Depends(get_db)):
         await db.commit()
         return JSONResponse(status_code=200,content={"success":True , "message":"Book deleted successfully!" })
     except Exception as e:
-        db.rollback()
+        await db.rollback()
         raise HTTPException(status_code=500,detail=str(e))
 
 @books_router.patch("/{book_id}")
@@ -77,5 +77,5 @@ async def update_book(book_id:int,book_update:BookUpdate,db:AsyncSession = Depen
         await db.commit()
         return JSONResponse(status_code=200,content={"success":True , "message":"Book updated successfully!" })
     except Exception as e:
-        db.rollback()
+        await db.rollback()
         raise HTTPException(status_code=500,detail=str(e))
